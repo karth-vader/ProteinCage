@@ -1,0 +1,12 @@
+numpy>=1.24
+scipy>=1.10
+biopython>=1.81
+torch>=2.0
+requests>=2.31
+pyyaml>=6.0
+pandas>=2.0
+streamlit>=1.28
+py3Dmol>=2.0
+stmol>=0.0.9
+click>=8.1
+pytest>=7.4

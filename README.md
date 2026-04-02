@@ -1,0 +1,339 @@
+# ProteinCage
+
+**Modular pipeline for designing self-assembling protein nanocages from symmetry groups.**
+
+ProteinCage takes a target point-group symmetry (tetrahedral, octahedral, or icosahedral) and outputs a ranked list of designed protein sequences predicted to self-assemble into symmetric nanocages, complete with structural models, interface metrics, and visualizations.
+
+> Architecture inspired by [ProteinD](https://github.com/karth-vader/ProteinD), which designs single-chain protein binders. ProteinCage extends the concept to multi-chain self-assembling symmetric nanocages.
+
+---
+
+## Background
+
+Protein nanocages are hollow, shell-like protein assemblies built from multiple identical subunits arranged with rotational symmetry. Nature uses them for viral capsids (icosahedral symmetry), ferritin iron-storage shells (octahedral), and enzyme microcompartments. Engineered nanocages have applications in:
+
+- **Vaccine scaffolds** — multivalent antigen presentation that mirrors natural viral particles, dramatically boosting immune responses
+- **Drug delivery** — encapsulation of cytotoxic payloads with tumor-targeting ligands on the exterior surface
+- **Biosensors** — orientation-controlled enzyme display for cascaded catalysis
+- **Synthetic biology** — modular building blocks for larger materials
+
+Successful cage design requires satisfying two geometric constraints simultaneously: the monomer must fold correctly in isolation, and symmetric assemblies of that monomer must form stable inter-subunit interfaces. This pipeline addresses both constraints computationally.
+
+---
+
+## Pipeline Overview
+
+```
+Input: symmetry type (tetrahedral | octahedral | icosahedral)
+
+  ┌──────────────────────────────────────────────────────────┐
+  │  Stage 1: Symmetry Generation                            │
+  │  → rotation matrices, translation vectors, subunit pos.  │
+  └──────────────────────┬───────────────────────────────────┘
+                         │
+  ┌──────────────────────▼───────────────────────────────────┐
+  │  Stage 2: Backbone Generation                            │
+  │  → idealized α-helix bundle monomer PDB                  │
+  └──────────────────────┬───────────────────────────────────┘
+                         │
+  ┌──────────────────────▼───────────────────────────────────┐
+  │  Stage 3: Assembly Building                              │
+  │  → symmetry-expanded multi-chain cage PDB                │
+  │  → clash filter, contact filter, area filter             │
+  └──────────────────────┬───────────────────────────────────┘
+                         │
+  ┌──────────────────────▼───────────────────────────────────┐
+  │  Stage 4: Sequence Design                                │
+  │  → ProteinMPNN (full run) or Chou-Fasman mock (demo)     │
+  │  → designed_sequences.fasta                              │
+  └──────────────────────┬───────────────────────────────────┘
+                         │
+  ┌──────────────────────▼───────────────────────────────────┐
+  │  Stage 5: Folding Validation                             │
+  │  → ESMFold API → predicted monomer PDB                   │
+  │  → RMSD alignment to backbone, mean pLDDT                │
+  └──────────────────────┬───────────────────────────────────┘
+                         │
+  ┌──────────────────────▼───────────────────────────────────┐
+  │  Stage 6: Interface Scoring                              │
+  │  → BSA, H-bonds, shape complementarity, packing          │
+  │  → composite score, ranked CSV                           │
+  └──────────────────────────────────────────────────────────┘
+
+Output: ranked designs with sequences, structures, and scores
+```
+
+---
+
+## Installation
+
+### Option A: pip (editable install)
+
+```bash
+git clone https://github.com/karth-vader/ProteinCage.git
+cd ProteinCage
+pip install -e ".[app,dev]"
+```
+
+### Option B: conda environment
+
+```bash
+git clone https://github.com/karth-vader/ProteinCage.git
+cd ProteinCage
+conda env create -f environment.yml
+conda activate proteincage
+pip install -e .
+```
+
+### GPU support
+
+ProteinMPNN uses PyTorch. If a CUDA-capable GPU is present, it is detected automatically:
+
+```python
+import torch
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+```
+
+No manual GPU configuration is needed.
+
+### ProteinMPNN (optional, for full-quality design)
+
+ProteinMPNN is not pip-installable. Install it into the `vendor/` directory:
+
+```bash
+git clone --depth 1 https://github.com/dauparas/ProteinMPNN vendor/ProteinMPNN
+```
+
+Or let the pipeline install it automatically by setting `design.use_mock: false` in `config.yaml` and running with `--symmetry`.
+
+---
+
+## Quick Start
+
+### Demo mode (no dependencies except NumPy/SciPy/pandas, ~1-2 min on CPU)
+
+```bash
+python run_pipeline.py --symmetry tetrahedral --demo
+```
+
+This generates 3 sequences using the Chou-Fasman mock designer and skips ESMFold validation. Results are written to `outputs/tetrahedral/`.
+
+### Full run
+
+```bash
+# Full tetrahedral run with ProteinMPNN + ESMFold validation
+python run_pipeline.py --symmetry tetrahedral
+
+# Octahedral cage
+python run_pipeline.py --symmetry octahedral
+
+# Icosahedral (60 subunits — larger files)
+python run_pipeline.py --symmetry icosahedral
+
+# Custom config
+python run_pipeline.py --symmetry tetrahedral --config my_config.yaml
+
+# Skip validation if ESMFold API is down
+python run_pipeline.py --symmetry tetrahedral --skip-validation
+```
+
+### Streamlit dashboard
+
+```bash
+streamlit run apps/streamlit_app.py
+```
+
+### Jupyter notebook walkthrough
+
+```bash
+jupyter notebook notebooks/walkthrough.ipynb
+```
+
+---
+
+## Full Usage
+
+```
+Usage: run_pipeline.py [OPTIONS]
+
+  ProteinCage: design self-assembling protein nanocages from symmetry groups.
+
+Options:
+  --symmetry [tetrahedral|octahedral|icosahedral]
+                                  Point-group symmetry for the nanocage.
+                                  [required]
+  --demo                          Demo mode: 3 sequences, mock design, no
+                                  ProteinMPNN required.
+  --config PATH                   Path to the YAML configuration file.
+                                  [default: config.yaml]
+  --output-dir PATH               Root directory for pipeline outputs.
+                                  [default: outputs]
+  --skip-validation               Skip ESMFold folding validation (Stage 5).
+  -v, --verbose                   Enable DEBUG-level logging.
+  --help                          Show this message and exit.
+```
+
+---
+
+## Configuration
+
+All parameters are controlled via `config.yaml`:
+
+```yaml
+symmetry:
+  cage_radius: 50.0          # Å — distance from cage centre to each subunit
+
+backbone:
+  helix_length: 30           # residues per helix
+  num_helices: 3
+  bundle_radius: 8.0         # Å — radial offset of each helix in the bundle
+
+assembly:
+  clash_cutoff: 2.0          # Å — minimum allowed inter-chain atom distance
+  min_interface_area: 400.0  # Å² — minimum buried surface area
+  min_interface_contacts: 5  # minimum inter-chain contacts (within 8 Å)
+
+design:
+  sequences_cpu: 8           # sequences generated on CPU
+  sequences_gpu: 80          # sequences generated on GPU
+  use_mock: false            # set true to force mock designer
+
+validation:
+  rmsd_threshold: 2.5        # Å — maximum CA RMSD to pass
+  plddt_threshold: 70.0      # minimum mean pLDDT to pass
+  api_retries: 3
+  api_timeout: 60            # seconds
+
+scoring:
+  weights:
+    bsa: 0.4
+    shape_complementarity: 0.3
+    hbonds: 0.2
+    packing: 0.1
+```
+
+---
+
+## Output Files
+
+All outputs are written to `outputs/<symmetry_type>/`:
+
+| File | Description |
+|---|---|
+| `monomer_backbone.pdb` | Idealized helix bundle backbone (Chain A, B, C, …) |
+| `assembled_cage.pdb` | Full multi-chain cage (Chains A–L for tetrahedral) |
+| `designed_sequences.fasta` | All designed sequences |
+| `predicted_structures/` | ESMFold-predicted PDB per sequence |
+| `pending_validation/` | Sequences saved when API was unavailable |
+| `interface_scores.json` | Per-design metrics (BSA, H-bonds, Sc, packing) |
+| `rankings.csv` | All designs sorted by composite score |
+| `pipeline_summary.json` | Pipeline run metadata |
+
+---
+
+## Project Structure
+
+```
+ProteinCage/
+├── README.md
+├── requirements.txt
+├── environment.yml
+├── config.yaml
+├── run_pipeline.py               ← main CLI entry point
+├── setup.py
+│
+├── protein_cage/
+│   ├── symmetry/
+│   │   └── symmetry_generator.py ← Stage 1
+│   ├── backbone/
+│   │   └── helix_bundle_generator.py  ← Stage 2
+│   ├── assembly/
+│   │   ├── build_assembly.py    ← Stage 3
+│   │   └── clash_filter.py
+│   ├── design/
+│   │   ├── proteinmpnn_runner.py ← Stage 4 (full)
+│   │   └── mock_designer.py     ← Stage 4 (fallback)
+│   ├── validation/
+│   │   └── esmfold_validator.py ← Stage 5
+│   ├── scoring/
+│   │   └── interface_metrics.py ← Stage 6
+│   ├── visualization/
+│   │   └── structure_viewer.py
+│   └── pipeline/
+│       └── runner.py            ← orchestrator
+│
+├── vendor/
+│   └── ProteinMPNN/             ← cloned from GitHub (gitignored)
+│
+├── apps/
+│   └── streamlit_app.py         ← interactive dashboard
+│
+├── notebooks/
+│   └── walkthrough.ipynb
+│
+├── examples/
+│   └── tetrahedral_cage/        ← pre-generated outputs
+│       ├── monomer_backbone.pdb
+│       ├── assembled_cage.pdb
+│       ├── sequences.fasta
+│       └── interface_scores.json
+│
+├── tests/
+│   ├── test_symmetry.py
+│   ├── test_backbone.py
+│   ├── test_assembly.py
+│   └── test_scoring.py
+│
+├── data/                        ← auto-created, gitignored
+└── outputs/                     ← auto-created, gitignored
+```
+
+---
+
+## Running Tests
+
+```bash
+# All tests (no GPU, no ProteinMPNN, no ESMFold API required)
+pytest tests/ -v
+
+# Single module
+pytest tests/test_symmetry.py -v
+```
+
+The test suite covers:
+- Symmetry: orthogonality, determinant, group order, JSON round-trip
+- Backbone: atom count, chain labels, CA z-rise, PDB validity
+- Assembly: clash detection, contact counting, chain ID mapping
+- Scoring: metric ranges, composite score formula, CSV output sorting
+
+---
+
+## Limitations
+
+This is a research prototype. Known limitations:
+
+1. **Backbone is procedural, not physics-based.** The helix bundle is built from ideal geometry. Real cage design requires atom-level force-field refinement or diffusion-based backbone generation (RFdiffusion).
+
+2. **Sequence design on the monomer, not the cage.** Full ProteinMPNN runs on the assembled cage PDB, but side-chain packing and energy minimisation are not performed. A Rosetta FastRelax or OpenMM energy minimisation step would improve sequence quality.
+
+3. **Folding validation is monomer-only.** ESMFold predicts the fold of the isolated chain. Predicting whether the full cage assembles requires MD simulation or a co-folding model.
+
+4. **No molecular dynamics.** Thermal stability and assembly kinetics are not computed.
+
+5. **Interface scoring uses geometric proxies.** BSA is estimated from atom counts, not a full SASA solver. Shape complementarity uses normal-vector correlation rather than the rigorous Lawrence–Colman Sc metric.
+
+---
+
+## References
+
+- **RFdiffusion**: Watson et al. (2023). *De novo design of protein structure and function with RFdiffusion.* Nature.
+- **ProteinMPNN**: Dauparas et al. (2022). *Robust deep learning-based protein sequence design using ProteinMPNN.* Science.
+- **ESMFold**: Lin et al. (2023). *Evolutionary-scale prediction of atomic-level protein structure with a language model.* Science.
+- **Chou & Fasman** (1974). *Prediction of protein conformation.* Biochemistry.
+- **ProteinD** (inspiration): [github.com/karth-vader/ProteinD](https://github.com/karth-vader/ProteinD)
+
+---
+
+## License
+
+MIT

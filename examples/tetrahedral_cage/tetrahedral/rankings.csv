@@ -1,0 +1,4 @@
+seq_id,composite_score,bsa,shape_complementarity,hbonds,packing,rmsd,mean_plddt
+mock_design_001,0.2512,384.0,0.0,108,0.0,,
+mock_design_002,0.2512,384.0,0.0,108,0.0,,
+mock_design_003,0.2512,384.0,0.0,108,0.0,,

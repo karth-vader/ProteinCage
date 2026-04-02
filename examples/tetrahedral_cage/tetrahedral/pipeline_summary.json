@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "symmetry_type": "tetrahedral",
+  "monomer_pdb": "examples/tetrahedral_cage/tetrahedral/monomer_backbone.pdb",
+  "assembly_pdb": "examples/tetrahedral_cage/tetrahedral/assembled_cage.pdb",
+  "num_sequences": 3,
+  "num_passed_validation": 3,
+  "interface_scores": "examples/tetrahedral_cage/tetrahedral/interface_scores.json",
+  "rankings": "examples/tetrahedral_cage/tetrahedral/rankings.csv"
+}

@@ -1,0 +1,30 @@
+symmetry:
+  cage_radius: 50.0  # angstroms, distance from center to subunit
+
+backbone:
+  helix_length: 30  # residues per helix
+  num_helices: 3
+  bundle_radius: 8.0  # angstroms
+
+assembly:
+  clash_cutoff: 2.0  # angstroms
+  min_interface_area: 400.0  # square angstroms
+  min_interface_contacts: 5
+
+design:
+  sequences_cpu: 8
+  sequences_gpu: 80
+  use_mock: false  # set true if ProteinMPNN not installed
+
+validation:
+  rmsd_threshold: 2.5  # angstroms
+  plddt_threshold: 70.0
+  api_retries: 3
+  api_timeout: 60
+
+scoring:
+  weights:
+    bsa: 0.4
+    shape_complementarity: 0.3
+    hbonds: 0.2
+    packing: 0.1
