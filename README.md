@@ -8,6 +8,49 @@ ProteinCage takes a target point-group symmetry (tetrahedral, octahedral, or ico
 
 ---
 
+## Where this came from
+
+I built this in April 2026, a month after joining the Yang / Baker Lab at UW Materials Science and the
+Institute for Protein Design, and right after [ProteinD](https://github.com/karth-vader/ProteinD), which
+designs single-chain binders against PD-L1.
+
+The course that made it make sense was **CHEM 532/432, Graduate Advanced Biochemistry**. That is where I
+learned to treat a protein as chemistry rather than as a shape: which interactions actually hold a fold
+together, what a residue is doing at an interface, why a contact is favourable or not. Before it I could read a
+structure; after it I could ask why a particular interface should exist at all.
+
+That changed what I thought the hard part of cage design was. Coming out of ProteinD my instinct was that the
+difficulty was the search, finding sequences the predictor likes. CHEM 532/432 pushed me toward the opposite
+view, which is the one this pipeline is built around: **the monomer folding and the inter-subunit interface are
+two separate chemical problems, and a design can satisfy either one while failing the other.** That is why
+scoring here is a distinct stage from design, and why the interface metrics (buried surface area, hydrogen
+bonds across the interface) are computed on the assembly rather than inferred from the monomer.
+
+Being at the Institute for Protein Design is also why ProteinMPNN is the default designer rather than something
+I wrote myself. It seemed worth learning the tool the people around me built, and then asking what it does not
+tell you.
+
+### What I would still want to try
+
+The clearly open parts, and what I would reach for someone else's published work to fill:
+
+- a different sequence designer at stage 4, scored by the same interface metrics, to see how much the ranking
+  depends on the designer
+- a folding or assembly predictor in place of ESMFold, since ESMFold folds single chains and cannot by itself
+  say an assembly forms
+- a published scoring function beside my buried-surface-area and hydrogen-bond counts, to see whether two
+  metrics rank the same designs the same way
+- a published cage as a test case the pipeline has to reproduce before I trust it on a new one
+
+### Honest state
+
+The pipeline stages are real and tested. The worked example committed here is **demo mode**: the sequences are
+`mock_design_*` from the Chou-Fasman fallback designer, not ProteinMPNN, and every `mean_plddt` is null because
+ESMFold validation was skipped. So what this repository currently shows is the pipeline, not a design result.
+Nothing here has been made or tested in a lab.
+
+---
+
 ## Background
 
 Protein nanocages are hollow, shell-like protein assemblies built from multiple identical subunits arranged with rotational symmetry. Nature uses them for viral capsids (icosahedral symmetry), ferritin iron-storage shells (octahedral), and enzyme microcompartments. Engineered nanocages have applications in:
