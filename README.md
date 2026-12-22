@@ -49,6 +49,51 @@ The pipeline stages are real and tested. The worked example committed here is **
 ESMFold validation was skipped. So what this repository currently shows is the pipeline, not a design result.
 Nothing here has been made or tested in a lab.
 
+### Sequence-level scoring, and what the two tables each answer
+
+The interface metrics in `rankings.csv` are computed from the assembly PDB, and every design in a run shares one
+backbone, so all three demo-mode designs receive the same composite score of 0.2512, the same BSA of 384.0 and
+the same 108 hydrogen bonds. That is correct arithmetic and a dead end as a ranking: the table carries no
+sequence information, so it cannot put any two sequences in an order.
+
+`sequence_likelihood.csv` adds the first score that depends on the sequence itself: the mean ESM-2
+log-probability per residue, with each 1080-residue entry split back into its twelve 90-residue chains. It is
+scored beside three controls, all through the same code path:
+
+| set | n | mean log-prob per residue (95% CI) |
+|---|---|---|
+| natural chains, 85-95 aa, UniProt reviewed | 20 | **-0.414** (-0.436, -0.391) |
+| demo-mode fallback chains | 36 | -0.585 (-0.591, -0.580) |
+| the same chains, residues shuffled | 36 | -0.587 (-0.593, -0.582) |
+| residues drawn uniformly from the 20 | 36 | -0.583 (-0.589, -0.576) |
+
+Headline run: `facebook/esm2_t12_35M_UR50D`, wild-type marginals, per-chain, 10,000-resample bootstrap over
+chains (not residues, which are not independent within a chain).
+
+Two things follow, and only two. The score works: natural chains beat uniform-random residues by 0.169
+(0.146, 0.192), an interval excluding zero. And the demo-mode sequences sit at the random floor: their gap to
+uniform-random is -0.003 (-0.011, +0.006), and to their own shuffles 0.002 (-0.006, +0.010), neither
+distinguishable from nothing. That is what a Chou-Fasman fallback should produce, since it samples each position
+from a propensity table with no sequence context, and it is a statement about demo mode rather than about
+ProteinMPNN, which did not write these sequences.
+
+Every value picked by hand was varied, and the ordering survived all of it: checkpoints 35M, 150M and 650M;
+wild-type marginals and masked marginals; a second, independently queried natural reference set; trimming five
+residues from each end; a different shuffle seed. Naturals beat random with an interval excluding zero in all
+nine runs, and the fallback chains stayed indistinguishable from random in eight of the nine. Scoring the
+1080-residue concatenation instead of the chains moves the number from -0.585 to -0.531, which is why chains are
+what gets scored: the concatenation shows the model eleven chain junctions that no protein has.
+
+What cannot be done here: compare the two rankings. A rank correlation between the geometric composite and the
+sequence score is undefined on this example, because the geometric score is constant across all three designs.
+That comparison needs a backbone that varies per design, or per-design side-chain repacking, neither of which
+this example has.
+
+Reproduce with `python scripts/score_sequence_likelihood.py` (headline run, under a minute) or
+`--all-variants` (all nine, about 15 minutes, most of it the masked-marginal passes). Needs `transformers` and
+a checkpoint download. Nothing in `rankings.csv`, `interface_scores.json`, `pipeline_summary.json` or
+`designed_sequences.fasta` is read for writing or regenerated.
+
 ---
 
 ## Background
@@ -348,6 +393,7 @@ The test suite covers:
 - Backbone: atom count, chain labels, CA z-rise, PDB validity
 - Assembly: clash detection, contact counting, chain ID mapping
 - Scoring: metric ranges, composite score formula, CSV output sorting
+- Sequence likelihood: chain splitting, controls, log-probability arithmetic, bootstrap intervals
 
 ---
 

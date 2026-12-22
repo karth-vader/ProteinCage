@@ -1,0 +1,823 @@
+{
+  "runs": [
+    {
+      "run": "headline",
+      "checkpoint": "facebook/esm2_t12_35M_UR50D",
+      "scheme": "wt_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 0,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 9.0,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -0.585162,
+          "ci95": [
+            -0.590847,
+            -0.579767
+          ],
+          "min": -0.616306,
+          "max": -0.556865
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -0.413838,
+          "ci95": [
+            -0.436166,
+            -0.391422
+          ],
+          "min": -0.511589,
+          "max": -0.314804
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -0.587029,
+          "ci95": [
+            -0.592669,
+            -0.581505
+          ],
+          "min": -0.619507,
+          "max": -0.54753
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -0.582538,
+          "ci95": [
+            -0.588945,
+            -0.57603
+          ],
+          "min": -0.618945,
+          "max": -0.539895
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.1687,
+          "ci95": [
+            0.145602,
+            0.191875
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.171323,
+          "ci95": [
+            0.148339,
+            0.194614
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.001867,
+          "ci95": [
+            -0.005982,
+            0.00983
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": -0.002623,
+          "ci95": [
+            -0.011154,
+            0.005681
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "esm2_150M",
+      "checkpoint": "facebook/esm2_t30_150M_UR50D",
+      "scheme": "wt_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 0,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 11.3,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -0.565823,
+          "ci95": [
+            -0.572524,
+            -0.559035
+          ],
+          "min": -0.601918,
+          "max": -0.517522
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -0.377148,
+          "ci95": [
+            -0.4056,
+            -0.347271
+          ],
+          "min": -0.467361,
+          "max": -0.229353
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -0.577264,
+          "ci95": [
+            -0.583267,
+            -0.571169
+          ],
+          "min": -0.616661,
+          "max": -0.53412
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -0.571268,
+          "ci95": [
+            -0.577955,
+            -0.564699
+          ],
+          "min": -0.615318,
+          "max": -0.524963
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.194121,
+          "ci95": [
+            0.164351,
+            0.224737
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.188676,
+          "ci95": [
+            0.15893,
+            0.219384
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.011441,
+          "ci95": [
+            0.002224,
+            0.020523
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - uniform_random": {
+          "difference": 0.005445,
+          "ci95": [
+            -0.004057,
+            0.014957
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "esm2_650M",
+      "checkpoint": "facebook/esm2_t33_650M_UR50D",
+      "scheme": "wt_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 0,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 31.2,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -0.588763,
+          "ci95": [
+            -0.596957,
+            -0.580912
+          ],
+          "min": -0.655789,
+          "max": -0.546838
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -0.330458,
+          "ci95": [
+            -0.373978,
+            -0.286828
+          ],
+          "min": -0.487583,
+          "max": -0.146177
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -0.597245,
+          "ci95": [
+            -0.606874,
+            -0.588253
+          ],
+          "min": -0.685213,
+          "max": -0.557548
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -0.585599,
+          "ci95": [
+            -0.593393,
+            -0.577985
+          ],
+          "min": -0.639612,
+          "max": -0.540632
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.255141,
+          "ci95": [
+            0.210828,
+            0.299441
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.258305,
+          "ci95": [
+            0.214823,
+            0.30234
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.008482,
+          "ci95": [
+            -0.003543,
+            0.020781
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": -0.003164,
+          "ci95": [
+            -0.01431,
+            0.007899
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "masked_marginals_35M",
+      "checkpoint": "facebook/esm2_t12_35M_UR50D",
+      "scheme": "masked_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 0,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 284.5,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -3.094058,
+          "ci95": [
+            -3.111841,
+            -3.076489
+          ],
+          "min": -3.192167,
+          "max": -2.983563
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -2.501605,
+          "ci95": [
+            -2.59702,
+            -2.392108
+          ],
+          "min": -2.747439,
+          "max": -1.817505
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -3.099535,
+          "ci95": [
+            -3.115564,
+            -3.08391
+          ],
+          "min": -3.190356,
+          "max": -2.998427
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -3.104134,
+          "ci95": [
+            -3.121598,
+            -3.086022
+          ],
+          "min": -3.223643,
+          "max": -2.923731
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.602529,
+          "ci95": [
+            0.505302,
+            0.713225
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.592453,
+          "ci95": [
+            0.495297,
+            0.702626
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.005477,
+          "ci95": [
+            -0.018459,
+            0.028652
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": 0.010076,
+          "ci95": [
+            -0.015588,
+            0.0349
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "masked_marginals_150M",
+      "checkpoint": "facebook/esm2_t30_150M_UR50D",
+      "scheme": "masked_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 0,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 475.0,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -3.08433,
+          "ci95": [
+            -3.10373,
+            -3.06471
+          ],
+          "min": -3.202589,
+          "max": -2.9344
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -2.37604,
+          "ci95": [
+            -2.511499,
+            -2.229342
+          ],
+          "min": -2.737589,
+          "max": -1.617833
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -3.104492,
+          "ci95": [
+            -3.119375,
+            -3.089401
+          ],
+          "min": -3.199773,
+          "max": -2.987229
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -3.105455,
+          "ci95": [
+            -3.12031,
+            -3.089917
+          ],
+          "min": -3.22426,
+          "max": -2.975576
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.729414,
+          "ci95": [
+            0.593567,
+            0.876326
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.70829,
+          "ci95": [
+            0.571412,
+            0.855756
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.020162,
+          "ci95": [
+            -0.004125,
+            0.044475
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": 0.021125,
+          "ci95": [
+            -0.003875,
+            0.04586
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "reference_set_b",
+      "checkpoint": "facebook/esm2_t12_35M_UR50D",
+      "scheme": "wt_marginals",
+      "reference_set": "natural_bundles_set_b.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 0,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 2.8,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -0.585162,
+          "ci95": [
+            -0.590847,
+            -0.579767
+          ],
+          "min": -0.616306,
+          "max": -0.556865
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -0.336808,
+          "ci95": [
+            -0.378459,
+            -0.295546
+          ],
+          "min": -0.506431,
+          "max": -0.161446
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -0.587029,
+          "ci95": [
+            -0.592669,
+            -0.581505
+          ],
+          "min": -0.619507,
+          "max": -0.54753
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -0.582538,
+          "ci95": [
+            -0.588945,
+            -0.57603
+          ],
+          "min": -0.618945,
+          "max": -0.539895
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.245731,
+          "ci95": [
+            0.203678,
+            0.287093
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.248354,
+          "ci95": [
+            0.206612,
+            0.290004
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.001867,
+          "ci95": [
+            -0.005982,
+            0.00983
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": -0.002623,
+          "ci95": [
+            -0.011154,
+            0.005681
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "concatenated_1080",
+      "checkpoint": "facebook/esm2_t12_35M_UR50D",
+      "scheme": "wt_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "concatenated_1080",
+      "trim_termini": 0,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 5.7,
+      "sets": {
+        "mock_design": {
+          "n": 3,
+          "mean": -0.530686,
+          "ci95": [
+            -0.535011,
+            -0.522639
+          ],
+          "min": -0.535011,
+          "max": -0.522639
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -0.413838,
+          "ci95": [
+            -0.436166,
+            -0.391422
+          ],
+          "min": -0.511589,
+          "max": -0.314804
+        },
+        "shuffled_mock": {
+          "n": 3,
+          "mean": -0.536391,
+          "ci95": [
+            -0.543819,
+            -0.526194
+          ],
+          "min": -0.543819,
+          "max": -0.526194
+        },
+        "uniform_random": {
+          "n": 3,
+          "mean": -0.536476,
+          "ci95": [
+            -0.542885,
+            -0.528098
+          ],
+          "min": -0.542885,
+          "max": -0.528098
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.122638,
+          "ci95": [
+            0.099323,
+            0.145566
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.116848,
+          "ci95": [
+            0.093596,
+            0.139821
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.005705,
+          "ci95": [
+            -0.004492,
+            0.015704
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": 0.00579,
+          "ci95": [
+            -0.003263,
+            0.014843
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "trim_termini_5",
+      "checkpoint": "facebook/esm2_t12_35M_UR50D",
+      "scheme": "wt_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 5,
+      "shuffle_seed": 1234,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 2.8,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -0.559802,
+          "ci95": [
+            -0.56492,
+            -0.554507
+          ],
+          "min": -0.587974,
+          "max": -0.514601
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -0.416215,
+          "ci95": [
+            -0.438719,
+            -0.393513
+          ],
+          "min": -0.515868,
+          "max": -0.323715
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -0.563607,
+          "ci95": [
+            -0.57097,
+            -0.556309
+          ],
+          "min": -0.600994,
+          "max": -0.525163
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -0.561955,
+          "ci95": [
+            -0.568465,
+            -0.555539
+          ],
+          "min": -0.61326,
+          "max": -0.5228
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.14574,
+          "ci95": [
+            0.122646,
+            0.169414
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.143586,
+          "ci95": [
+            0.120568,
+            0.167121
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": 0.003805,
+          "ci95": [
+            -0.005202,
+            0.012777
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": 0.002153,
+          "ci95": [
+            -0.006187,
+            0.010596
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    {
+      "run": "shuffle_seed_99",
+      "checkpoint": "facebook/esm2_t12_35M_UR50D",
+      "scheme": "wt_marginals",
+      "reference_set": "natural_bundles.fasta",
+      "chain_handling": "per_90aa_chain",
+      "trim_termini": 0,
+      "shuffle_seed": 99,
+      "random_seed": 5678,
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 0
+      },
+      "seconds": 2.8,
+      "sets": {
+        "mock_design": {
+          "n": 36,
+          "mean": -0.585162,
+          "ci95": [
+            -0.590847,
+            -0.579767
+          ],
+          "min": -0.616306,
+          "max": -0.556865
+        },
+        "natural_reference": {
+          "n": 20,
+          "mean": -0.413838,
+          "ci95": [
+            -0.436166,
+            -0.391422
+          ],
+          "min": -0.511589,
+          "max": -0.314804
+        },
+        "shuffled_mock": {
+          "n": 36,
+          "mean": -0.582996,
+          "ci95": [
+            -0.59177,
+            -0.574296
+          ],
+          "min": -0.631832,
+          "max": -0.522614
+        },
+        "uniform_random": {
+          "n": 36,
+          "mean": -0.582538,
+          "ci95": [
+            -0.588945,
+            -0.57603
+          ],
+          "min": -0.618945,
+          "max": -0.539895
+        }
+      },
+      "differences": {
+        "natural_reference - uniform_random": {
+          "difference": 0.1687,
+          "ci95": [
+            0.145602,
+            0.191875
+          ],
+          "excludes_zero": true
+        },
+        "natural_reference - mock_design": {
+          "difference": 0.171323,
+          "ci95": [
+            0.148339,
+            0.194614
+          ],
+          "excludes_zero": true
+        },
+        "mock_design - shuffled_mock": {
+          "difference": -0.002166,
+          "ci95": [
+            -0.012715,
+            0.008054
+          ],
+          "excludes_zero": false
+        },
+        "mock_design - uniform_random": {
+          "difference": -0.002623,
+          "ci95": [
+            -0.011154,
+            0.005681
+          ],
+          "excludes_zero": false
+        }
+      }
+    }
+  ]
+}
