@@ -96,11 +96,48 @@ a checkpoint download. Nothing in `rankings.csv`, `interface_scores.json`, `pipe
 
 ---
 
+### What went wrong
+
+Two things, and both of them had been sitting in this repository looking like results.
+
+**The ranking table could never rank anything.** `rankings.csv` is sorted, numbered and named like a
+ranking, and for every design in a run it holds the same composite score, the same buried surface area
+and the same hydrogen bond count. The reason is in a comment in `interface_metrics.py` that has been
+there since the first commit: the metrics are computed from the assembly, all designs in a run share
+one backbone, and sequence-specific effects would need side-chain repacking. So the comment was
+honest and the output file was not, because nothing in the file or the README said that sorting it
+was meaningless. I found this by trying to correlate it against a second score and discovering the
+correlation was undefined.
+
+**The worked example looks like a design result and is not one.** The sequences in it come from the
+Chou-Fasman fallback designer rather than ProteinMPNN, and every `mean_plddt` is null because ESMFold
+validation was skipped. Adding a score that depends on sequence is what made the consequence visible:
+those sequences sit at the uniform-random floor, which is what a propensity table with no sequence
+context should produce. The pipeline was fine. The example was being read as evidence for it.
+
+What I take from both: a file that is shaped like a result gets read as one, whatever a comment in the
+source says. The check that caught the first problem was asking a second method to agree with the
+first, and the check that caught the second was scoring against a control I expected to lose.
+
+### What I think comes out of this
+
+The idea I actually want to test is the one CHEM 532/432 pushed me toward, that monomer folding and
+the inter-subunit interface are separate chemical problems. The pipeline is built around that split,
+and so far nothing here has tested it, because the committed example cannot distinguish the two. What
+would test it is a backbone that varies per design, so that a geometric score and a sequence score
+each have something to rank, and then asking where the two disagree. A design both scores like is not
+interesting. A design the interface metrics like and a language model does not is the case worth
+looking at, and it is the case this repository was built to find.
+
+Two honest limits on that ambition. ESMFold folds single chains, so nothing in this pipeline can
+currently say an assembly forms, which is the thing the whole project is about. And no cage here has
+been made, so every score is a prediction scored against another prediction.
+
 ## Background
 
 Protein nanocages are hollow, shell-like protein assemblies built from multiple identical subunits arranged with rotational symmetry. Nature uses them for viral capsids (icosahedral symmetry), ferritin iron-storage shells (octahedral), and enzyme microcompartments. Engineered nanocages have applications in:
 
-- **Vaccine scaffolds** — multivalent antigen presentation that mirrors natural viral particles, dramatically boosting immune responses
+- **Vaccine scaffolds** — multivalent antigen presentation, arranged the way a viral particle arranges it
 - **Drug delivery** — encapsulation of cytotoxic payloads with tumor-targeting ligands on the exterior surface
 - **Biosensors** — orientation-controlled enzyme display for cascaded catalysis
 - **Synthetic biology** — modular building blocks for larger materials
